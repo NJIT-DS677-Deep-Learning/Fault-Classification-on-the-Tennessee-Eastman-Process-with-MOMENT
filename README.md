@@ -20,8 +20,24 @@ This project tests whether a pretrained time-series foundation model, MOMENT, ca
 | Replication anchor | PCA (T² and Q) detection rates compared to published TEP results |
 | Perturbation study | Data-scale sweep: 1%, 5%, 10%, 25% and 100% of training runs, with 3 random seeds each |
 | Compute | Sweep runs as batch jobs on NJIT's Wulver cluster |
+## Pretraining data check
+
+To keep the comparison fair, MOMENT's pretraining corpus (the Time Series Pile) was checked for TEP. The corpus is made up of the Informer/Autoformer forecasting datasets, the Monash forecasting archive, the UCR classification archive and the TSB-UAD anomaly benchmark. None of them include the Tennessee Eastman Process. `experiments/check_pretraining_data.py` repeats this check and saves the result.
 
 ## Links
+
 - Model: [MOMENT on Hugging Face](https://huggingface.co/AutonLab/MOMENT-1-base)
 - Paper: [MOMENT: A Family of Open Time-series Foundation Models](https://huggingface.co/papers/2402.03885)
+- Pretraining corpus: [Time Series Pile](https://huggingface.co/datasets/AutonLab/Timeseries-PILE)
 - Dataset: [Tennessee Eastman Process CSV (Kaggle)](https://www.kaggle.com/datasets/afrniomelo/tep-csv)
+
+## Data
+
+The dataset is not stored in this repository because of its size (about 5 GB). Download it from Kaggle and place the four CSV files in the `data/` folder:
+
+- `TEP_FaultFree_Training.csv`
+- `TEP_FaultFree_Testing.csv`
+- `TEP_Faulty_Training.csv`
+- `TEP_Faulty_Testing.csv`
+
+See `data/README.md` for details on runs, samples and when each fault starts.
