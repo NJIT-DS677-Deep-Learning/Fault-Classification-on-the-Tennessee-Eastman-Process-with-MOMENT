@@ -30,6 +30,7 @@ parser.add_argument("--batch_size", type=int, default=16)
 parser.add_argument("--lr", type=float, default=1e-4)
 parser.add_argument("--val_runs", type=int, default=10, help="validation runs per class")
 parser.add_argument("--test_runs", type=int, default=50, help="test runs per class")
+parser.add_argument("--log_every", type=int, default=20, help="print progress every N batches")
 parser.add_argument("--no_window_norm", action="store_true", help="turn off MOMENT's per-window normalization")
 parser.add_argument("--out_dir", default="experiments/results")
 args = parser.parse_args()
@@ -37,7 +38,7 @@ args = parser.parse_args()
 torch.manual_seed(args.seed)
 np.random.seed(args.seed)
 device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-print(f"Device: {device}")
+print(f"Device: {device}", flush=True)
 
 # 1. Data: training subset, validation runs, fixed test runs
 train_pool, val_pool = split_runs()
@@ -50,7 +51,7 @@ mean, std = fit_scaler(train_df)
 X_train, y_train = make_windows(train_df, mean, std, window=args.window, stride=8)
 X_val, y_val = make_windows(val_df, mean, std, window=args.window, stride=16)
 X_test, y_test = make_windows(test_df, mean, std, window=args.window, stride=16)
-print(f"Windows: train {len(X_train)}, val {len(X_val)}, test {len(X_test)}")
+print(f"Windows: train {len(X_train)}, val {len(X_val)}, test {len(X_test)}", flush=True)
 
 
 def batches(X, y, shuffle):
@@ -79,7 +80,9 @@ start = time.time()
 for epoch in range(1, args.epochs + 1):
     model.train()
     total = 0.0
-    for xb, yb in batches(X_train, y_train, shuffle=True):
+    epoch_start = time.time()
+    n_batches = len(batches(X_train, y_train, shuffle=False))
+    for step, (xb, yb) in enumerate(batches(X_train, y_train, shuffle=True), start=1):
         x, mask = pad_windows(xb.to(device))
         loss = loss_fn(model(x_enc=x, input_mask=mask).logits, yb.to(device))
         optimizer.zero_grad()
@@ -87,9 +90,15 @@ for epoch in range(1, args.epochs + 1):
         optimizer.step()
         total += loss.item() * len(xb)
 
+        if step % args.log_every == 0 or step == n_batches:
+            elapsed = time.time() - epoch_start
+            remaining = elapsed / step * (n_batches - step)
+            print(f"  Epoch {epoch}, batch {step}/{n_batches}, loss {loss.item():.4f}, "
+                  f"{elapsed / 60:.1f} min elapsed, about {remaining / 60:.1f} min left in this epoch", flush=True)
+
     val_f1 = f1_score(y_val, predict(model, X_val, y_val).argmax(1), average="macro")
     history.append({"epoch": epoch, "train_loss": total / len(X_train), "val_macro_f1": val_f1})
-    print(f"Epoch {epoch}: loss {total / len(X_train):.4f}, val macro F1 {val_f1:.4f}")
+    print(f"Epoch {epoch}: loss {total / len(X_train):.4f}, val macro F1 {val_f1:.4f}", flush=True)
     if val_f1 > best_f1:
         best_f1 = val_f1
         best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
