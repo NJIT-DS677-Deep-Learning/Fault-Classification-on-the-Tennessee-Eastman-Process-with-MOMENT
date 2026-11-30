@@ -22,7 +22,9 @@ This project tests whether a pretrained time-series foundation model, MOMENT, ca
 | Compute | Sweep runs as batch jobs on NJIT's Wulver cluster |
 ## Pretraining data check
 
-To keep the comparison fair, MOMENT's pretraining corpus (the Time Series Pile) was checked for TEP. The corpus is made up of the Informer/Autoformer forecasting datasets, the Monash forecasting archive, the UCR classification archive and the TSB-UAD anomaly benchmark. None of them include the Tennessee Eastman Process. `experiments/check_pretraining_data.py` repeats this check and saves the result.
+To keep the comparison fair, MOMENT's pretraining corpus (the Time Series Pile) was checked for TEP. The corpus is made up of the Informer/Autoformer forecasting datasets, the Monash forecasting
+archive, the UCR classification archive and the TSB-UAD anomaly benchmark. None of them include the Tennessee Eastman Process. `experiments/check_pretraining_data.py` repeats this check and
+saves the result.
 
 ## Links
 
