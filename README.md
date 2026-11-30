@@ -43,3 +43,85 @@ The dataset is not stored in this repository because of its size (about 5 GB). D
 - `TEP_Faulty_Testing.csv`
 
 See `data/README.md` for details on runs, samples and when each fault starts.
+
+## How to run
+
+These steps work on macOS and Linux with Python 3.10 or newer. Run every command from the repository folder.
+
+**1. Get the code**
+
+```bash
+git clone https://github.com/NJIT-DS677-Deep-Learning/Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT.git
+cd Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT
+```
+
+**2. Set up Python**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**3. Add the data**
+
+Download the dataset from Kaggle and copy the four CSV files into `data/`.
+
+**4. Check that the data loads**
+
+```bash
+python -c "
+from src.data import *
+train_pool, val_runs = split_runs()
+df = load_split('data', 'train', train_pool[:2])
+print(df.groupby('faultNumber')['label'].value_counts().head(6))
+mean, std = fit_scaler(df)
+X, y = make_windows(df, mean, std)
+print(X.shape)
+"
+```
+
+Each fault should show 40 samples labeled 0 (before the fault starts) and 960 labeled with the fault number. The window shape should be `(number of windows, 52, 64)`.
+
+**5. Run the PCA baseline**
+
+```bash
+python experiments/run_pca.py
+```
+
+This fits PCA on 50 fault-free training runs, tests it on 20 runs of every fault, and prints the false alarm rate, detection ROC-AUC and detection rate for each fault. Results are saved to `experiments/results/pca_results.json`. Reading the large test file takes a few minutes.
+
+Optional settings:
+
+```bash
+python experiments/run_pca.py --train_runs 100 --test_runs 50 --false_alarm_rate 0.01
+```
+
+**6. Run the pretraining data check**
+
+```bash
+python experiments/check_pretraining_data.py
+```
+**IN PROGRESS**
+
+## Repository layout
+
+```
+README.md                         claim statement, links, how to run
+requirements.txt                  Python packages
+data/                             local copy of the dataset (not committed)
+src/
+├── data.py                       loading, labeling, splitting and windowing
+└── pca_baseline.py               PCA monitoring with T² and Q statistics
+experiments/
+├── run_pca.py                    runs the PCA baseline
+├── check_pretraining_data.py     checks MOMENT's pretraining corpus for TEP
+└── wulver/                       Wulver job scripts and logs
+report/                           report drafts and final PDF source
+demo/                             self-contained demo notebook
+```
+
+## References
+
+- Rieth, C. A., Amsel, B. D., Tran, R., and Cook, M. B. (2017). Additional Tennessee Eastman Process Simulation Data for Anomaly Detection Evaluation. Harvard Dataverse.
+- Goswami, M., et al. (2024). MOMENT: A Family of Open Time-series Foundation Models. ICML.
