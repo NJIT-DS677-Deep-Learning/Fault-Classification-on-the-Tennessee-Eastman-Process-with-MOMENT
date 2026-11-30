@@ -2,5 +2,5 @@ numpy
 pandas
 scikit-learn
 huggingface_hub
-jupyter
-pytest
+torch
+momentfm
