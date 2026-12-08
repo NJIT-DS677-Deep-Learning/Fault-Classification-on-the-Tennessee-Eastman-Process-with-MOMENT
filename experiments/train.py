@@ -5,6 +5,7 @@ Example:
 """
 
 import argparse
+import contextlib
 import json
 import sys
 import time
@@ -17,28 +18,38 @@ from torch.utils.data import DataLoader, TensorDataset
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data import fit_scaler, load_split, make_windows, split_runs, subset
-from src.model import build_model, pad_windows
+from src.model import build_model
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--model", choices=["pretrained", "scratch"], required=True)
 parser.add_argument("--data_pct", type=float, required=True, help="share of training runs: 1, 5, 10, 25 or 100")
 parser.add_argument("--seed", type=int, default=1)
 parser.add_argument("--data_dir", default="data")
-parser.add_argument("--window", type=int, default=64)
+parser.add_argument("--window", type=int, default=64, help="must be a multiple of 8")
+parser.add_argument("--train_stride", type=int, default=8, help="steps between training windows")
+parser.add_argument("--eval_stride", type=int, default=16, help="steps between validation/test windows")
 parser.add_argument("--epochs", type=int, default=10)
 parser.add_argument("--batch_size", type=int, default=16)
 parser.add_argument("--lr", type=float, default=1e-4)
 parser.add_argument("--val_runs", type=int, default=10, help="validation runs per class")
 parser.add_argument("--test_runs", type=int, default=50, help="test runs per class")
-parser.add_argument("--log_every", type=int, default=20, help="print progress every N batches")
+parser.add_argument("--bf16", action="store_true", help="faster mixed precision (A100 and newer GPUs)")
+parser.add_argument("--no_checkpointing", action="store_true", help="faster, uses more GPU memory")
 parser.add_argument("--no_window_norm", action="store_true", help="turn off MOMENT's per-window normalization")
+parser.add_argument("--log_every", type=int, default=20, help="print progress every N batches")
 parser.add_argument("--out_dir", default="experiments/results")
 args = parser.parse_args()
 
 torch.manual_seed(args.seed)
 np.random.seed(args.seed)
 device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-print(f"Device: {device}", flush=True)
+use_bf16 = args.bf16 and device == "cuda" and torch.cuda.is_bf16_supported()
+print(f"Device: {device}, bf16: {use_bf16}", flush=True)
+
+
+def autocast():
+    return torch.autocast("cuda", dtype=torch.bfloat16) if use_bf16 else contextlib.nullcontext()
+
 
 # 1. Data: training subset, validation runs, fixed test runs
 train_pool, val_pool = split_runs()
@@ -48,9 +59,9 @@ test_ids = np.random.default_rng(0).choice(np.arange(1, 501), args.test_runs, re
 test_df = load_split(args.data_dir, "test", test_ids)
 
 mean, std = fit_scaler(train_df)
-X_train, y_train = make_windows(train_df, mean, std, window=args.window, stride=8)
-X_val, y_val = make_windows(val_df, mean, std, window=args.window, stride=16)
-X_test, y_test = make_windows(test_df, mean, std, window=args.window, stride=16)
+X_train, y_train = make_windows(train_df, mean, std, window=args.window, stride=args.train_stride)
+X_val, y_val = make_windows(val_df, mean, std, window=args.window, stride=args.eval_stride)
+X_test, y_test = make_windows(test_df, mean, std, window=args.window, stride=args.eval_stride)
 print(f"Windows: train {len(X_train)}, val {len(X_val)}, test {len(X_test)}", flush=True)
 
 
@@ -63,15 +74,19 @@ def predict(model, X, y):
     """Class probabilities for every window."""
     model.eval()
     probs = []
-    with torch.no_grad():
+    with torch.no_grad(), autocast():
         for xb, _ in batches(X, y, shuffle=False):
-            x, mask = pad_windows(xb.to(device))
-            probs.append(torch.softmax(model(x_enc=x, input_mask=mask).logits, dim=1).cpu())
+            logits = model(x_enc=xb.to(device)).logits.float()
+            probs.append(torch.softmax(logits, dim=1).cpu())
     return torch.cat(probs).numpy()
 
 
 # 2. Train, keeping the version with the best validation macro F1
-model = build_model(pretrained=args.model == "pretrained", window_norm=not args.no_window_norm).to(device)
+model = build_model(
+    pretrained=args.model == "pretrained",
+    window_norm=not args.no_window_norm,
+    checkpointing=not args.no_checkpointing,
+).to(device)
 optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
 loss_fn = torch.nn.CrossEntropyLoss()
 
@@ -83,8 +98,9 @@ for epoch in range(1, args.epochs + 1):
     epoch_start = time.time()
     n_batches = len(batches(X_train, y_train, shuffle=False))
     for step, (xb, yb) in enumerate(batches(X_train, y_train, shuffle=True), start=1):
-        x, mask = pad_windows(xb.to(device))
-        loss = loss_fn(model(x_enc=x, input_mask=mask).logits, yb.to(device))
+        with autocast():
+            logits = model(x_enc=xb.to(device)).logits
+        loss = loss_fn(logits.float(), yb.to(device))
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()

@@ -7,7 +7,6 @@ from huggingface_hub import hf_hub_download
 from momentfm import MOMENTPipeline
 
 MODEL_ID = "AutonLab/MOMENT-1-base"
-SEQ_LEN = 512  # MOMENT always takes 512 time steps per sensor
 
 
 def load_config():
@@ -23,17 +22,18 @@ class NoWindowNorm(torch.nn.Module):
         return x
 
 
-def build_model(pretrained, window_norm=True, n_channels=52, num_class=21):
+def build_model(pretrained, window_norm=True, checkpointing=True, n_channels=52, num_class=21):
     """Same architecture either way. Only the starting weights differ.
 
     window_norm=False turns off MOMENT's per-window normalization, which removes
     each sensor's average level within a window (and with it, step changes).
+    checkpointing=False is faster but uses more GPU memory.
     """
     settings = {
         "task_name": "classification",
         "n_channels": n_channels,
         "num_class": num_class,
-        "freeze_encoder": False,
+        "freeze_encoder": False,  # train the whole model, not just the last layer
         "freeze_embedder": False,
         "freeze_head": False,
     }
@@ -44,17 +44,6 @@ def build_model(pretrained, window_norm=True, n_channels=52, num_class=21):
     model.init()
     if not window_norm:
         model.normalizer = NoWindowNorm()
+    if not checkpointing:
+        model.encoder.gradient_checkpointing_disable()
     return model
-
-
-def pad_windows(x):
-    """Pad windows on the left to 512 steps and mark which steps are real.
-
-    x: (batch, 52, window) -> x: (batch, 52, 512), mask: (batch, 512)
-    """
-    batch, channels, window = x.shape
-    padded = torch.zeros(batch, channels, SEQ_LEN, dtype=x.dtype, device=x.device)
-    padded[:, :, -window:] = x
-    mask = torch.zeros(batch, SEQ_LEN, device=x.device)
-    mask[:, -window:] = 1
-    return padded, mask
