@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from sklearn.metrics import f1_score, recall_score, roc_auc_score
+from sklearn.metrics import confusion_matrix, f1_score, recall_score, roc_auc_score
 from torch.utils.data import DataLoader, TensorDataset
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -132,6 +132,7 @@ results = {
     "recall_per_class": dict(enumerate(recall_score(y_test, pred, average=None, labels=range(21), zero_division=0).tolist())),
     "detection_auc": roc_auc_score(y_test != 0, 1 - probs[:, 0]),  # normal vs any fault
     "macro_auc": roc_auc_score(y_test, probs, multi_class="ovr", labels=range(21)),
+    "confusion_matrix": confusion_matrix(y_test, pred, labels=range(21)).tolist(),
     "best_val_macro_f1": best_f1,
     "train_windows": len(X_train),
     "train_minutes": (time.time() - start) / 60,

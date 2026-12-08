@@ -1,0 +1,60 @@
+{
+  "model": "pretrained",
+  "data_pct": 0.2,
+  "seed": 1,
+  "macro_f1": 0.3814347550115497,
+  "recall_per_class": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.28,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.12,
+    "6": 0.82,
+    "7": 0.02,
+    "8": 0.92,
+    "9": 0.0,
+    "10": 0.0,
+    "11": 0.9,
+    "12": 0.88,
+    "13": 0.0,
+    "14": 1.0,
+    "15": 0.76,
+    "16": 0.56,
+    "17": 0.94,
+    "18": 0.4,
+    "19": 0.98,
+    "20": 0.98
+  },
+  "detection_auc": 0.9024162436548223,
+  "macro_auc": 0.8593046635725528,
+  "best_val_macro_f1": 0.4588120431111027,
+  "train_windows": 1155,
+  "train_minutes": 2.1175196091334025,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.3112349014003555,
+      "val_macro_f1": 0.4588120431111027
+    }
+  ],
+  "settings": {
+    "model": "pretrained",
+    "data_pct": 0.2,
+    "seed": 1,
+    "data_dir": "data",
+    "window": 64,
+    "train_stride": 8,
+    "eval_stride": 16,
+    "epochs": 1,
+    "batch_size": 16,
+    "lr": 0.0001,
+    "val_runs": 1,
+    "test_runs": 1,
+    "bf16": false,
+    "no_checkpointing": true,
+    "no_window_norm": false,
+    "log_every": 10,
+    "out_dir": "experiments/smoke_tests"
+  }
+}

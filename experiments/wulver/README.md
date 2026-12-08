@@ -1,3 +1,28 @@
 # Wulver jobs
 
-Batch job scripts and logs for the data-scale sweep on NJIT's Wulver cluster: 2 models × 5 data sizes × 3 seeds = 30 jobs.
+Batch job scripts and logs for running the project on NJIT's Wulver cluster. Wulver runs the larger data sizes of the sweep (10%, 25% and 100% of training runs × 2 models × 3 seeds = 18 jobs). The smaller sizes (1% and 5%, 12 runs) run on a Kaggle GPU.
+
+## Scripts
+
+| File | Type | Purpose |
+|---|---|---|
+| `install_env.sh` | CPU job | Copies the course `ds677` conda environment to `envs/tep` and adds MOMENT |
+| `prepare_data.sh` | CPU job | Converts the TEP CSVs to Parquet and downloads MOMENT (one time) |
+| `test_job.sh` | GPU job | Short timing run to check GPU memory and speed before the sweep |
+| `sweep.sh` | GPU job array | Data-scale sweep: 18 jobs, one per model, data size and seed |
+| `logs/` | | Job output (`.out`) and error (`.err`) files |
+
+## Order
+
+Run from the repository folder inside the course directory, after building the course `ds677` environment:
+
+```bash
+sbatch experiments/wulver/install_env.sh
+sbatch experiments/wulver/prepare_data.sh
+sbatch experiments/wulver/test_job.sh
+sbatch experiments/wulver/sweep.sh
+```
+
+Wait for each job to finish before submitting the next one.
+
+Results are saved to `experiments/results/`, one JSON file per run.

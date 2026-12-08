@@ -1,0 +1,70 @@
+{
+  "model": "pretrained",
+  "data_pct": 1.0,
+  "seed": 1,
+  "macro_f1": 0.7698250827458827,
+  "recall_per_class": {
+    "0": 0.0,
+    "1": 0.976,
+    "2": 0.988,
+    "3": 0.008,
+    "4": 1.0,
+    "5": 0.96,
+    "6": 1.0,
+    "7": 1.0,
+    "8": 0.76,
+    "9": 0.008,
+    "10": 0.816,
+    "11": 1.0,
+    "12": 0.988,
+    "13": 0.768,
+    "14": 0.964,
+    "15": 0.94,
+    "16": 0.724,
+    "17": 0.976,
+    "18": 0.952,
+    "19": 0.872,
+    "20": 0.944
+  },
+  "detection_auc": 0.9253433502538071,
+  "macro_auc": 0.968911508543796,
+  "best_val_macro_f1": 0.7834674521354783,
+  "train_windows": 1176,
+  "train_minutes": 10.613098581631979,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2075089041878577,
+      "val_macro_f1": 0.7777332855383831
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6381798319163776,
+      "val_macro_f1": 0.7796643195962991
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5559466729561487,
+      "val_macro_f1": 0.7834674521354783
+    }
+  ],
+  "settings": {
+    "model": "pretrained",
+    "data_pct": 1.0,
+    "seed": 1,
+    "data_dir": "data",
+    "window": 64,
+    "train_stride": 32,
+    "eval_stride": 16,
+    "epochs": 3,
+    "batch_size": 16,
+    "lr": 0.0003,
+    "val_runs": 5,
+    "test_runs": 5,
+    "bf16": false,
+    "no_checkpointing": true,
+    "no_window_norm": true,
+    "log_every": 50,
+    "out_dir": "experiments/lr_tuning/lr3e-4"
+  }
+}
