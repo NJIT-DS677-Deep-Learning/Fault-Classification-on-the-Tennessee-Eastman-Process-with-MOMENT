@@ -1,0 +1,11 @@
+Pretraining data check, 2026-12-08
+Corpus: AutonLab/Timeseries-PILE
+Files checked: 2441
+Files per collection:
+  anomaly_detection/TSB-UAD-Public: 2063
+  classification/.DS_Store: 1
+  classification/UCR: 316
+  forecasting/.DS_Store: 1
+  forecasting/autoformer: 9
+  forecasting/monash: 48
+TEP-related matches: none

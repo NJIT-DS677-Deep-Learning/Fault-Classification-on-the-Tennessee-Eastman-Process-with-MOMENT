@@ -26,3 +26,7 @@ sbatch experiments/wulver/sweep.sh
 Wait for each job to finish before submitting the next one.
 
 Results are saved to `experiments/results/`, one JSON file per run.
+
+## Run times
+
+**[—————PLACEHOLDER FOR RUN TIME PER JOB FOR EACH DATA SIZE ON A 10 GB A100 SLICE—————]**

@@ -1,6 +1,11 @@
-# Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT
+# Fault Classification on the Tennessee Eastman Process with MOMENT
 
-**Claim:** "I claim that pretrained MOMENT achieves a higher macro F1 score in classifying Tennessee Eastman Process faults than the same model trained from scratch when training data is limited, and I will test it against the from-scratch model on the extended TEP dataset (Rieth et al., 2017) using 1%, 5%, 10%, 25% and 100% of the training runs."
+> **Claim:** "I claim that pretrained MOMENT achieves a higher macro F1 score in classifying Tennessee Eastman Process faults than the same model trained from scratch when training data is limited, and I will test it against the from-scratch model on the extended TEP dataset (Rieth et al., 2017) using 1%, 5%, 10%, 25% and 100% of the training runs."
+
+**Author:** Avinash Yalamanchi
+**Course:** DS 677 Deep Learning, NJIT
+**Track:** Industry Application (individual project)
+**Report:** [`report/Milestone3_Report.md`](report/Milestone3_Report.md)
 
 ## Overview
 
@@ -12,19 +17,24 @@ This project tests whether a pretrained time-series foundation model, MOMENT, ca
 
 | Component | Details |
 |---|---|
-| Model | MOMENT (`AutonLab/MOMENT-1-base`), fine-tuned for 21-class fault classification (20 faults plus normal) |
-| Baseline | The same MOMENT model trained from scratch, with the same tuning budget |
+| Model | MOMENT (`AutonLab/MOMENT-1-base`), fully fine-tuned for 21-class fault classification (20 faults plus normal) |
+| Baseline | The same MOMENT model trained from scratch, with its own learning rate tuning |
 | Dataset | Extended TEP dataset (Rieth et al., 2017): 52 sensors, 20 fault types plus normal operation, 500 simulation runs each |
 | Main metric | Macro F1 across all 21 classes |
-| Other metrics | Per-fault recall and ROC-AUC |
-| Replication anchor | PCA (T² and Q) detection rates compared to published TEP results |
+| Other metrics | Per-class recall, detection ROC-AUC, confusion matrices |
+| Replication anchor | PCA (T² and Q) detection rates compared to published TEP results (Sun et al., 2019) |
 | Perturbation study | Data-scale sweep: 1%, 5%, 10%, 25% and 100% of training runs, with 3 random seeds each |
-| Compute | Sweep runs as batch jobs on NJIT's Wulver cluster |
-## Pretraining data check
+| Compute | 1% and 5% on a Kaggle T4 GPU; 10%, 25% and 100% as batch jobs on NJIT's Wulver cluster |
 
-To keep the comparison fair, MOMENT's pretraining corpus (the Time Series Pile) was checked for TEP. The corpus is made up of the Informer/Autoformer forecasting datasets, the Monash forecasting
-archive, the UCR classification archive and the TSB-UAD anomaly benchmark. None of them include the Tennessee Eastman Process. `experiments/check_pretraining_data.py` repeats this check and
-saves the result.
+MOMENT's pretraining corpus (the Time Series Pile) was checked and does not contain TEP. See `experiments/pretraining_data_check.txt` and Section A of the report.
+
+## Results
+
+**[—————PLACEHOLDER FOR RESULTS—————]**
+
+**Replication anchor:** PCA run with the published settings matches Sun et al. (2019) within 2.77 percentage points on average across faults 1 to 20. Full table: [`experiments/results/pca_comparison.md`](experiments/results/pca_comparison.md).
+
+Full results and analysis are in the [report](report/Milestone3_Report.md).
 
 ## Links
 
@@ -46,7 +56,7 @@ See `data/README.md` for details on runs, samples and when each fault starts.
 
 ## How to run
 
-These steps work on macOS and Linux with Python 3.10 or newer. Run every command from the repository folder.
+These steps work on macOS and Linux with **Python 3.11** (`momentfm` does not install on newer versions). Run every command from the repository folder.
 
 **1. Get the code**
 
@@ -58,70 +68,107 @@ cd Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT
 **2. Set up Python**
 
 ```bash
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 **3. Add the data**
 
-Download the dataset from Kaggle and copy the four CSV files into `data/`.
+Download the dataset from Kaggle and copy the four CSV files into `data/`. The first run converts them to Parquet for faster loading.
 
-**4. Check that the data loads**
-
-```bash
-python -c "
-from src.data import *
-train_pool, val_runs = split_runs()
-df = load_split('data', 'train', train_pool[:2])
-print(df.groupby('faultNumber')['label'].value_counts().head(6))
-mean, std = fit_scaler(df)
-X, y = make_windows(df, mean, std)
-print(X.shape)
-"
-```
-
-Each fault should show 40 samples labeled 0 (before the fault starts) and 960 labeled with the fault number. The window shape should be `(number of windows, 52, 64)`.
-
-**5. Run the PCA baseline**
-
-```bash
-python experiments/run_pca.py
-```
-
-This fits PCA on 50 fault-free training runs, tests it on 20 runs of every fault, and prints the false alarm rate, detection ROC-AUC and detection rate for each fault. Results are saved to `experiments/results/pca_results.json`. Reading the large test file takes a few minutes.
-
-Optional settings:
-
-```bash
-python experiments/run_pca.py --train_runs 100 --test_runs 50 --false_alarm_rate 0.01
-```
-
-**6. Run the pretraining data check**
+**4. Check the pretraining data**
 
 ```bash
 python experiments/check_pretraining_data.py
 ```
-**IN PROGRESS**
+
+**5. Run the PCA baseline and replication**
+
+```bash
+python experiments/run_pca.py
+python experiments/run_pca.py --n_components 12 --false_alarm_rate 0.025 --out experiments/results/pca_replication.json
+python experiments/compare_pca.py
+```
+
+**6. Train MOMENT**
+
+```bash
+python experiments/train.py --model pretrained --data_pct 5 --seed 1 --lr 1e-4 \
+    --epochs 10 --train_stride 32 --eval_stride 32 --no_window_norm
+python experiments/train.py --model scratch --data_pct 5 --seed 1 --lr 3e-5 \
+    --epochs 10 --train_stride 32 --eval_stride 32 --no_window_norm
+```
+
+These are the settings used in the sweep. MOMENT training is slow without a GPU, so use Kaggle or Wulver for full runs.
+
+**7. Analyze the results**
+
+**[—————PLACEHOLDER FOR ANALYSIS SCRIPT (experiments/analyze.py) AND HOW TO RUN IT—————]**
+
+## Training settings
+
+| Setting | Value | Why |
+|---|---|---|
+| Window | 64 samples (3.2 hours), labeled by its last sample | The model never sees data from after the moment it classifies |
+| Padding | None | Feeding 64-step windows directly is about 7× faster than padding to 512 and keeps padding out of the prediction |
+| Per-window normalization | Off (`--no_window_norm`) | MOMENT's default normalization hid step-change faults (faults 1 and 4 went from 0 to about 1.0 recall with it off) |
+| Strides | 32 for training and evaluation | Neighboring windows overlap heavily at smaller strides |
+| Learning rate | 1e-4 (pretrained), 3e-5 (from scratch) | Best validation macro F1 out of 3e-5, 1e-4 and 3e-4 (`experiments/lr_tuning/`) |
+| Epochs | 10, keeping the best validation epoch | |
+| Test set | 50 test runs per class, identical for every run | |
+
+## Running on Kaggle
+
+The 1% and 5% sweep runs use a free Kaggle GPU. The dataset is already hosted on Kaggle.
+
+1. Open the [dataset page](https://www.kaggle.com/datasets/afrniomelo/tep-csv) and click **New Notebook**.
+2. In the notebook settings, set **Accelerator** to **GPU T4 x2** and turn **Internet** on.
+3. Run:
+
+```python
+!git clone https://github.com/NJIT-DS677-Deep-Learning/Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT.git
+%cd Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT
+
+!pip install -q --no-deps momentfm
+!pip install -q "transformers==4.45.2" "huggingface_hub<1.0" pyarrow
+
+!mkdir -p data && cp /kaggle/input/datasets/afrniomelo/tep-csv/*.csv data/
+```
+
+Kaggle uses a newer Python than `momentfm` supports, so it is installed without its pinned versions. For long runs, use **Save Version → Save & Run All** so the notebook keeps running after the browser closes, and download result files from the version's **Output** tab.
+
+## Running on Wulver
+
+The 10%, 25% and 100% sweep runs are batch jobs on NJIT's Wulver cluster, using the DS 677 course account and one 10 GB A100 slice per job. See [`experiments/wulver/README.md`](experiments/wulver/README.md) for the scripts and the order to run them.
 
 ## Repository layout
 
 ```
-README.md                         claim statement, links, how to run
-requirements.txt                  Python packages
-data/                             local copy of the dataset (not committed)
+README.md                           claim statement, links, how to run
+requirements.txt                    Python packages
+data/                               local copy of the dataset (not committed)
 src/
-├── data.py                       loading, labeling, splitting and windowing
-└── pca_baseline.py               PCA monitoring with T² and Q statistics
+├── data.py                         loading, labeling, splitting and windowing
+├── model.py                        MOMENT, pretrained or from scratch
+└── pca_baseline.py                 PCA monitoring with T² and Q statistics
 experiments/
-├── run_pca.py                    runs the PCA baseline
-├── check_pretraining_data.py     checks MOMENT's pretraining corpus for TEP
-└── wulver/                       Wulver job scripts and logs
-report/                           report drafts and final PDF source
-demo/                             self-contained demo notebook
+├── train.py                        trains and tests one MOMENT run
+├── run_pca.py                      runs the PCA baseline
+├── compare_pca.py                  compares PCA with published results
+├── check_pretraining_data.py       checks MOMENT's pretraining corpus for TEP
+├── pretraining_data_check.txt      result of the pretraining check
+├── lr_tuning/                      learning rate tuning results
+├── normalization_check/            per-window normalization comparison
+├── results/                        PCA and sweep results (one JSON file per run)
+└── wulver/                         Wulver job scripts and logs
+report/                             report source and final PDF
+demo/                               self-contained demo notebook
 ```
 
 ## References
 
+- Downs, J. J., and Vogel, E. F. (1993). A plant-wide industrial process control problem. *Computers & Chemical Engineering*, 17(3), 245–255.
+- Goswami, M., Szafer, K., Choudhry, A., Cai, Y., Li, S., and Dubrawski, A. (2024). MOMENT: A Family of Open Time-series Foundation Models. *ICML*.
 - Rieth, C. A., Amsel, B. D., Tran, R., and Cook, M. B. (2017). Additional Tennessee Eastman Process Simulation Data for Anomaly Detection Evaluation. Harvard Dataverse.
-- Goswami, M., et al. (2024). MOMENT: A Family of Open Time-series Foundation Models. ICML.
+- Sun, W., Paiva, A. R. C., Xu, P., Sundaram, A., and Braatz, R. D. (2019). Fault Detection and Identification Using Bayesian Recurrent Neural Networks. arXiv:1911.04386.
