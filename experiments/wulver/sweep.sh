@@ -35,5 +35,5 @@ source $(conda info --base)/etc/profile.d/conda.sh
 conda activate $COURSE_DIR/envs/tep
 
 python experiments/train.py --model "$MODEL" --data_pct "$SIZE" --seed "$SEED" --lr "$LR" \
-    --epochs 10 --train_stride 32 --no_window_norm --bf16 \
+    --epochs 10 --train_stride 32 --eval_stride 32 --no_window_norm --bf16 \
     --log_every 200 --out_dir experiments/results
