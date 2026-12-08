@@ -8,9 +8,15 @@ import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score
 
-def fit_pca(x_normal, variance=0.90):
-    """Fit PCA on scaled normal data, keeping enough components for `variance`."""
-    return PCA(n_components=variance, svd_solver="full").fit(x_normal)
+
+def fit_pca(x_normal, n_components=0.90):
+    """Fit PCA on scaled normal data.
+
+    n_components below 1 keeps enough components for that share of variance;
+    a whole number (for example 12) keeps exactly that many components.
+    """
+    return PCA(n_components=n_components, svd_solver="full").fit(x_normal)
+
 
 def t2_q(pca, x):
     """T² and Q statistic for every sample."""
@@ -19,11 +25,13 @@ def t2_q(pca, x):
     q = np.sum((x - pca.inverse_transform(scores)) ** 2, axis=1)
     return t2, q
 
+
 def thresholds(pca, x_normal_val, false_alarm_rate=0.01):
     """Alarm limits: the (1 - false_alarm_rate) percentile of each statistic on normal data."""
     t2, q = t2_q(pca, x_normal_val)
     pct = 100 * (1 - false_alarm_rate)
     return np.percentile(t2, pct), np.percentile(q, pct)
+
 
 def evaluate(pca, t2_lim, q_lim, x, label):
     """Detection rate per fault, false alarm rate, and detection ROC-AUC.
