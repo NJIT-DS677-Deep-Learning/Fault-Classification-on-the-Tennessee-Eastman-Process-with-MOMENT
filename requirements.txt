@@ -1,6 +1,6 @@
 numpy
 pandas
-pyarrow
+pyarrow>=15,<18
 scikit-learn
 huggingface_hub
 torch
