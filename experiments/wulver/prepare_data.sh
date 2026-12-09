@@ -11,10 +11,12 @@
 #SBATCH --mem=32G
 
 COURSE_DIR=/course/2026/fall/ds/677/ikoutis/ay389
+cd $SLURM_SUBMIT_DIR
 export HF_HOME=$COURSE_DIR/hf_cache   # keep the model download out of the small home folder
 module load Miniforge3
 source $(conda info --base)/etc/profile.d/conda.sh
 conda activate $COURSE_DIR/envs/tep
+export PYTHONPATH=$SLURM_SUBMIT_DIR
 
 python -c "
 from pathlib import Path

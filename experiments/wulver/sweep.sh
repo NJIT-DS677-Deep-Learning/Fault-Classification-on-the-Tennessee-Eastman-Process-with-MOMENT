@@ -1,6 +1,9 @@
 #!/bin/bash -l
+#!/bin/bash -l
 # Data-scale sweep: 10%, 25% and 100% of training runs x 2 models x 3 seeds = 18 jobs (1% and 5% run on Kaggle).
-# Submit from the repo folder:  sbatch experiments/wulver/sweep.sh
+# Submitted in two groups so shorter jobs get a shorter time limit:
+#   sbatch --array=0-5,9-14 --time=04:00:00 experiments/wulver/sweep.sh   # 10% and 25%
+#   sbatch --array=6-8,15-17 experiments/wulver/sweep.sh                  # 100%
 #SBATCH --job-name=tep_sweep
 #SBATCH --array=0-17
 #SBATCH --output=experiments/wulver/logs/%x_%A_%a.out
@@ -8,7 +11,7 @@
 #SBATCH --partition=course_gpu
 #SBATCH --account=2026-fall-ds-677-ikoutis-ay389
 #SBATCH --qos=course
-#SBATCH --time=CHANGE_ME
+#SBATCH --time=16:00:00
 #SBATCH --ntasks=2
 #SBATCH --gres=gpu:a100_10g:1
 
@@ -28,6 +31,7 @@ if [ "$MODEL" = "pretrained" ]; then LR=$LR_PRETRAINED; else LR=$LR_SCRATCH; fi
 echo "Job $i: model=$MODEL data_pct=$SIZE seed=$SEED lr=$LR"
 
 COURSE_DIR=/course/2026/fall/ds/677/ikoutis/ay389
+cd $SLURM_SUBMIT_DIR
 export HF_HOME=$COURSE_DIR/hf_cache
 module load CUDA
 module load Miniforge3
