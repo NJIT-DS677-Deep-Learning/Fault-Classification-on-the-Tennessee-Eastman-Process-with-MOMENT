@@ -29,4 +29,12 @@ Results are saved to `experiments/results/`, one JSON file per run.
 
 ## Run times
 
-**[—————PLACEHOLDER FOR RUN TIME PER JOB FOR EACH DATA SIZE ON A 10 GB A100 SLICE—————]**
+Training time per job on a 10 GB A100 slice with bf16, 10 epochs:
+
+| Data size | Training windows | Minutes per job (typical) | Minutes per job (slowest) |
+|---|---|---|---|
+| 10% | 13,230 | 62 | 80 |
+| 25% | 32,928 | 146 | 192 |
+| 100% | 132,300 | 562 | 728 |
+
+All 18 jobs ran at the same time. A few jobs were about 30% slower than the rest, most likely because they shared a GPU with other users' jobs. The whole array finished in about 12 hours.

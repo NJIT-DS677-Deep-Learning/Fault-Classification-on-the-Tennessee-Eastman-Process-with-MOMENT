@@ -30,7 +30,21 @@ MOMENT's pretraining corpus (the Time Series Pile) was checked and does not cont
 
 ## Results
 
-**[—————PLACEHOLDER FOR RESULTS—————]**
+| Training data | Pretrained MOMENT (macro F1) | From-scratch MOMENT (macro F1) | Difference |
+|---|---|---|---|
+| 1% | 0.830 ± 0.015 | 0.806 ± 0.014 | **+0.024** |
+| 5% | 0.857 ± 0.006 | 0.848 ± 0.005 | +0.009 |
+| 10% | 0.872 ± 0.007 | 0.864 ± 0.010 | +0.008 |
+| 25% | 0.884 ± 0.003 | 0.878 ± 0.004 | +0.006 |
+| 100% | 0.890 ± 0.008 | 0.890 ± 0.007 | 0.000 |
+
+Values are the mean ± standard deviation over 3 seeds, scored on the same 50 test runs per class.
+
+![Macro F1 vs training data size](experiments/analysis/macro_f1_vs_data.png)
+
+**Did the claim hold?** Yes. Pretrained MOMENT beats the from-scratch model at every limited data size, and the gap is largest when data is scarcest: +0.024 at 1%, about +0.006 to +0.009 at 5% to 25%, and no difference at 100%. Across 1% to 25%, the pretrained model won 11 of 12 seed-matched pairs. The gain is real but modest: the from-scratch model at 5% already beats the pretrained model at 1%.
+
+**Where both models fail:** most mistakes are mix-ups among normal operation and faults 9 and 15, which look almost identical in TEP. Both models fail the same way.
 
 **Replication anchor:** PCA run with the published settings matches Sun et al. (2019) within 2.77 percentage points on average across faults 1 to 20. Full table: [`experiments/results/pca_comparison.md`](experiments/results/pca_comparison.md).
 
@@ -104,7 +118,20 @@ These are the settings used in the sweep. MOMENT training is slow without a GPU,
 
 **7. Analyze the results**
 
-**[—————PLACEHOLDER FOR ANALYSIS SCRIPT (experiments/analyze.py) AND HOW TO RUN IT—————]**
+```bash
+python experiments/analyze.py
+```
+
+This reads every result file in `experiments/results/` and writes tables and charts to `experiments/analysis/`:
+
+| File | Contents |
+|---|---|
+| `summary.md` | Macro F1, macro F1 without classes 0, 3, 9 and 15, detection ROC-AUC, and recall per class |
+| `summary.csv` | One row per model and data size |
+| `recall_per_class.csv` | Mean recall for each class, model and data size |
+| `macro_f1_vs_data.png` | Macro F1 vs training data size |
+| `detection_auc_vs_data.png` | Detection ROC-AUC vs training data size, with PCA |
+| `confusion_<model>_<pct>pct.png` | Confusion matrices at 1% and 100% |
 
 ## Training settings
 
@@ -136,7 +163,7 @@ The 1% and 5% sweep runs use a free Kaggle GPU. The dataset is already hosted on
 !mkdir -p data && cp /kaggle/input/datasets/afrniomelo/tep-csv/*.csv data/
 ```
 
-Kaggle uses a newer Python than `momentfm` supports, so it is installed without its pinned versions. For long runs, use **Save Version → Save & Run All** so the notebook keeps running after the browser closes, and download result files from the version's **Output** tab.
+Kaggle uses a newer Python than `momentfm` supports, so it is installed without its pinned versions. For long runs, use **Save Version → Save & Run All** so the notebook keeps running after the browser closes, and download result files from the version's **Output** tab. The T4 does not support bf16, so Kaggle runs use 32-bit precision.
 
 ## Running on Wulver
 
@@ -156,11 +183,14 @@ experiments/
 ├── train.py                        trains and tests one MOMENT run
 ├── run_pca.py                      runs the PCA baseline
 ├── compare_pca.py                  compares PCA with published results
+├── analyze.py                      makes the sweep tables and charts
 ├── check_pretraining_data.py       checks MOMENT's pretraining corpus for TEP
 ├── pretraining_data_check.txt      result of the pretraining check
 ├── lr_tuning/                      learning rate tuning results
 ├── normalization_check/            per-window normalization comparison
 ├── results/                        PCA and sweep results (one JSON file per run)
+├── analysis/                       sweep tables, charts and confusion matrices
+├── kaggle_logs/                    training logs from the Kaggle runs (1% and 5%)
 └── wulver/                         Wulver job scripts and logs
 report/                             report source and final PDF
 demo/                               self-contained demo notebook

@@ -94,10 +94,11 @@ The selected learning rates are **1e-4 for the pretrained model** and **3e-5 for
 | Validation | 10 held-out training runs per class |
 | Test | 50 test runs per class, identical for every run |
 | Seeds | 3 per setting |
+| Precision | 32-bit on Kaggle T4 (1% and 5%), bf16 on Wulver (10%, 25%, 100%) |
 
 ### Normal operation and faults 3, 9 and 15
 
-In every tuning run, recall for normal operation was 0.00. Faults 3, 9 and 15 are known to be nearly indistinguishable from normal operation in TEP. In this dataset, runs with the same number share a random seed, so these fault runs are almost identical copies of the matching normal run. The model sees near-identical windows labeled 0, 3, 9 and 15 and cannot separate them. This affects both models equally. Results are reported with all 21 classes, as claimed, and also without these four classes, and the saved confusion matrices show where normal windows are assigned.
+In every tuning run, recall for normal operation was 0.00. Faults 3, 9 and 15 are known to be nearly indistinguishable from normal operation in TEP. In this dataset, runs with the same number share a random seed, so these fault runs are almost identical copies of the matching normal run. In the short tuning runs, the model saw near-identical windows labeled 0, 3, 9 and 15 and could not separate them. In the full 10-epoch sweep, normal recall rose to between 0.16 and 0.48 and fault 3 became separable with more data, but most misclassified normal windows were still labeled as fault 9 or 15 (Section E). This affects both models equally. Results are reported with all 21 classes, as claimed, and also without these four classes, and the saved confusion matrices show where normal windows are assigned.
 
 ---
 
@@ -149,17 +150,159 @@ The close agreement across most faults indicates that the data loading, labeling
 
 ## D. Perturbation Study
 
-*To be completed when the sweep finishes.*
+### Setup
 
-Data-scale sweep: both models trained on 1%, 5%, 10%, 25% and 100% of the training runs, with 3 seeds each. The 1% and 5% runs were run on a Kaggle T4 GPU and the 10%, 25% and 100% runs as batch jobs on NJIT's Wulver cluster. Planned content: macro F1 against training data size for both models, detection ROC-AUC with PCA as a reference line, and variation across seeds.
+The perturbation is the amount of labeled training data. After holding out validation runs, 450 training runs per class remain. Both models were trained on 1%, 5%, 10%, 25% and 100% of them, which is 4, 22, 45, 112 and 450 runs per class. Each setting was run with 3 seeds, for 30 runs in total. The seed changes the starting weights and the order of the training batches. The training runs used at each data size are the same for all three seeds, so the seed spread shows training randomness, not which runs were picked.
+
+| Data size | Runs per class | Training windows | Where it ran | Precision | Minutes per run (mean) |
+|---|---|---|---|---|---|
+| 1% | 4 | 1,176 | Kaggle, T4 GPU | 32-bit | 39 |
+| 5% | 22 | 6,468 | Kaggle, T4 GPU | 32-bit | 106 |
+| 10% | 45 | 13,230 | Wulver, A100 10 GB slice | bf16 | 65 |
+| 25% | 112 | 32,928 | Wulver, A100 10 GB slice | bf16 | 161 |
+| 100% | 450 | 132,300 | Wulver, A100 10 GB slice | bf16 | 617 |
+
+The T4 does not support bf16, so the Kaggle runs used full 32-bit precision. At every data size both models ran on the same hardware with the same precision, so each head-to-head comparison is fair. The 18 Wulver runs were submitted as one Slurm job array (`experiments/wulver/sweep.sh`). The whole sweep took about 99 GPU hours.
+
+All runs were scored on the same 50 test runs per class (30,450 windows).
+
+### Macro F1
+
+| Training data | Pretrained MOMENT | From-scratch MOMENT | Difference | Larger than seed spread? |
+|---|---|---|---|---|
+| 1% | 0.830 ± 0.015 | 0.806 ± 0.014 | **+0.024** | yes |
+| 5% | 0.857 ± 0.006 | 0.848 ± 0.005 | +0.009 | yes |
+| 10% | 0.872 ± 0.007 | 0.864 ± 0.010 | +0.008 | no |
+| 25% | 0.884 ± 0.003 | 0.878 ± 0.004 | +0.006 | yes |
+| 100% | 0.890 ± 0.008 | 0.890 ± 0.007 | 0.000 | no |
+
+Values are the mean ± standard deviation over 3 seeds, across all 21 classes.
+
+![Macro F1 vs training data size](../experiments/analysis/macro_f1_vs_data.png)
+
+### Detection ROC-AUC
+
+Detection ROC-AUC asks a simpler question: how well does the model separate normal operation from any fault, whatever the fault type? It is the one measure where PCA can be compared directly.
+
+| Training data | Pretrained MOMENT | From-scratch MOMENT | Difference | Larger than seed spread? |
+|---|---|---|---|---|
+| 1% | 0.939 ± 0.004 | 0.929 ± 0.006 | +0.010 | yes |
+| 5% | 0.950 ± 0.003 | 0.941 ± 0.002 | +0.010 | yes |
+| 10% | 0.947 ± 0.007 | 0.945 ± 0.006 | +0.002 | no |
+| 25% | 0.949 ± 0.004 | 0.950 ± 0.003 | 0.000 | no |
+| 100% | 0.954 ± 0.004 | 0.952 ± 0.003 | +0.002 | no |
+
+PCA, which needs no labeled faults, scores 0.886.
+
+![Detection ROC-AUC vs training data size](../experiments/analysis/detection_auc_vs_data.png)
+
+### Seed variation
+
+A difference is counted as larger than the seed spread when it is bigger than the combined standard deviation of the two models (the square root of the sum of their variances). By that rule the macro F1 gap is clear at 1%, 5% and 25%, borderline at 10%, and absent at 100%.
+
+The seeds can also be compared in pairs, since both models were trained with seeds 1, 2 and 3. The pretrained model scored higher in 3 of 3 pairs at 1%, 5% and 25%, 2 of 3 at 10%, and 1 of 3 at 100%. Across the four limited-data sizes (1% to 25%) it won 11 of 12 pairs. If pretraining made no difference, a result this one-sided would happen by chance about 0.3% of the time (sign test). With only 3 seeds per setting, this is a rough check, not a precise one.
+
+The 1% runs vary the most (standard deviation of about 0.015 for both models), as expected with only 4 runs per class.
 
 ---
 
 ## E. Analysis and Outlook
 
-*To be completed when the sweep finishes.*
+### Did the claim hold?
 
-Planned content: whether the claim held and at which data sizes, per-fault recall and confusion matrices, results with and without classes 0, 3, 9 and 15, the effect of per-window normalization, limitations, and next steps, including testing the approach on real plant data.
+**Yes.** Pretrained MOMENT has a higher macro F1 than the same model trained from scratch at every limited data size, and the gap is largest when data is scarcest:
+
+- **1%:** +0.024 (0.830 vs 0.806), the clearest result, with the pretrained model ahead in every seed
+- **5% to 25%:** a smaller gain of +0.006 to +0.009, consistent across seeds but close to the seed spread
+- **100%:** no difference (0.890 vs 0.890)
+
+This is the pattern the claim predicted: pretraining matters when labeled data is limited and stops mattering once there is enough data to learn from scratch.
+
+The size of the gain should be kept in perspective. The from-scratch model trained on 5% of the data (0.848) already beats the pretrained model trained on 1% (0.830). Pretraining helps, but collecting more labeled runs helps more.
+
+### Pretraining speeds up learning
+
+The training history shows where the gain comes from. At 1%, after the first epoch, the pretrained model's validation macro F1 was 0.75 to 0.78, while the from-scratch model was at 0.60 to 0.64. The from-scratch model catches up over the following epochs but does not fully close the gap in 10 epochs. At 100% both models start at about 0.88 after one epoch, because each epoch already contains plenty of examples.
+
+### Which faults benefit
+
+Mean recall per class at 1%, where the two models differ:
+
+| Fault | Pretrained | From scratch |
+|---|---|---|
+| 10 | 0.83 | 0.69 |
+| 15 | 0.40 | 0.10 |
+| 16 | 0.90 | 0.84 |
+| 19 | 0.98 | 0.94 |
+
+The same classes across every data size (pretrained / from scratch):
+
+| Class | 1% | 5% | 10% | 25% | 100% |
+|---|---|---|---|---|---|
+| 0 (normal) | 0.29 / 0.29 | 0.16 / 0.16 | 0.33 / 0.33 | 0.48 / 0.42 | 0.42 / 0.46 |
+| 3 | 0.50 / 0.53 | 0.79 / 0.69 | 0.80 / 0.75 | 0.90 / 0.91 | 0.95 / 0.95 |
+| 9 | 0.35 / 0.41 | 0.47 / 0.46 | 0.44 / 0.41 | 0.25 / 0.25 | 0.37 / 0.37 |
+| 10 | 0.83 / 0.69 | 0.92 / 0.87 | 0.91 / 0.88 | 0.92 / 0.92 | 0.94 / 0.94 |
+| 15 | 0.40 / 0.10 | 0.52 / 0.41 | 0.43 / 0.36 | 0.47 / 0.50 | 0.49 / 0.42 |
+| 16 | 0.90 / 0.84 | 0.93 / 0.95 | 0.97 / 0.95 | 0.98 / 0.97 | 0.97 / 0.97 |
+| 19 | 0.98 / 0.94 | 0.98 / 0.99 | 0.99 / 0.99 | 0.99 / 0.99 | 1.00 / 1.00 |
+
+The pretrained model's lead on faults 10 and 15 is largest at 1%, shrinks through 5% and 10%, and is gone by 25%. This matches the macro F1 curve. The full table for all 21 classes is in `experiments/analysis/recall_per_class.csv`.
+
+Faults with a strong, steady signature (1, 2, 4, 5, 6, 7, 11 and 14) reach a recall of 0.95 or higher for both models at every data size, so pretraining has nothing to add there. The gain is in the harder faults with weaker or more variable signals, such as faults 10, 16 and 19. These are the same faults PCA detects only 21% to 49% of the time (Section C). At 100% both models catch them with recall of 0.94 or higher. That is a stricter test than PCA's detection rate, because the model must also name the right fault.
+
+Without classes 0, 3, 9 and 15, both models are close to perfect and the gap mostly disappears:
+
+| Training data | Pretrained MOMENT | From-scratch MOMENT | Difference |
+|---|---|---|---|
+| 1% | 0.952 ± 0.002 | 0.940 ± 0.003 | +0.013 |
+| 5% | 0.973 ± 0.002 | 0.973 ± 0.002 | +0.001 |
+| 10% | 0.977 ± 0.001 | 0.974 ± 0.002 | +0.003 |
+| 25% | 0.982 ± 0.002 | 0.978 ± 0.005 | +0.004 |
+| 100% | 0.982 ± 0.005 | 0.981 ± 0.007 | +0.001 |
+
+Only the 1% gap is larger than the seed spread here, so beyond 1% most of the remaining gain on the full macro F1 comes from the hard classes, mainly fault 15.
+
+### Where both models fail
+
+Most mistakes are mix-ups among normal operation and faults 3, 9 and 15. These account for 76% to 88% of all misclassified windows in every setting. The confusion matrices (`experiments/analysis/confusion_*.png`) show the pattern:
+
+- **Normal operation** has a recall of only 0.16 to 0.48. Almost all normal windows that are misclassified are labeled as fault 9 or 15 (with some as fault 3 at small data sizes). Fewer than 5% go to any other fault.
+- **Fault 3** is an exception. Its recall rises from about 0.50 at 1% to about 0.95 at 100% for both models, far above PCA's detection rate of 3% to 6%. With enough data, both models learn a pattern that PCA cannot see.
+- **Faults 9 and 15** have a mean recall between 0.10 and 0.52 at every size. They look so much like normal operation that the model mostly guesses among normal, 9 and 15.
+
+This is a limit of the data and the window length, not of pretraining. Both models fail in the same way.
+
+![Confusion matrix, pretrained, 1%](../experiments/analysis/confusion_pretrained_1pct.png)
+
+![Confusion matrix, pretrained, 100%](../experiments/analysis/confusion_pretrained_100pct.png)
+
+### MOMENT compared with PCA
+
+Every MOMENT run, even at 1%, has a higher detection ROC-AUC (0.92 to 0.96) than PCA (0.886). The comparison is not equal, though. PCA is trained only on normal data and needs no labeled faults, while MOMENT needs labeled examples of each fault. MOMENT also names the fault type, which PCA cannot do. The two fit different situations: PCA works on day one, and MOMENT becomes useful once even a few labeled examples of each fault have been collected.
+
+### Effect of per-window normalization
+
+The most important setup finding was MOMENT's per-window normalization (Section A). With it on, the model could not see faults that shift a sensor to a new steady level: faults 1 and 4 had a recall of 0.00. Turning it off raised macro F1 from 0.381 to 0.686 after one epoch on the smallest data size, and faults 1 and 4 to 0.96 and 1.00. In process data, the level of a sensor often is the signal, so this default needs to be checked before applying a time-series foundation model to plant data.
+
+MOMENT was pretrained with this normalization on, so turning it off gives the pretrained weights inputs that are scaled differently from what they were trained on. The pretrained model still helped at small data sizes, which suggests that what it learned in pretraining carries over even without its usual normalization.
+
+### Limitations
+
+1. **Three seeds and one subset per size.** Each data size uses one fixed set of training runs. A different set, especially at 1% with only 4 runs per class, could give a different gap. Three seeds is also a small sample for the 10% and 25% comparisons, where the gap is close to the seed spread.
+2. **Two compute platforms.** The 1% and 5% runs used 32-bit precision on a T4 and the others used bf16 on an A100 slice. Comparisons within a data size are fair, but the curve across sizes mixes the two.
+3. **Fixed training budget.** All runs used 10 epochs, and the learning rates were tuned only at 1%. At 1%, the best epoch was the 9th or 10th for both models, so both may still have been improving. With more epochs, the from-scratch model might close part of the gap.
+4. **Simulated data.** TEP is a clean simulation with no missing values, sensor drift, maintenance shutdowns or changes in operating mode. Real plant data has all of these.
+5. **Normal, 9 and 15.** Three of the 21 classes, which carry a seventh of the macro F1 score, cannot be reliably separated by either model. The claim was tested on all 21 classes as planned, and the results without them are reported above.
+
+### Next steps
+
+1. **More seeds and more subsets at 1% and 5%.** This is where the claim is strongest, and it deserves the most careful measurement, including different sets of training runs.
+2. **Longer training and early stopping at small data sizes**, to check whether the gap is about final accuracy or only about how fast each model learns.
+3. **A frozen encoder.** Training only the classification head on top of the pretrained encoder is much cheaper and may hold up even better with very little data.
+4. **Detect first, then classify.** Use PCA or detection ROC-AUC to decide whether anything is wrong, then use MOMENT only on windows flagged as abnormal. This would reduce false alarms from normal windows being called faults 9 or 15.
+5. **Other foundation models.** Compare MOMENT with other pretrained time-series models, such as TimesFM, under the same sweep.
+6. **Real plant data.** The 1% result is the one that matters most in practice. A real plant may have only a handful of labeled incidents for each type of fault. The next step is to test this approach on historian data from a single process unit, with PCA as the starting point and MOMENT trained on the few labeled events available.
 
 ---
 
