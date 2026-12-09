@@ -1,0 +1,27 @@
+Converting TEP_FaultFree_Training.csv to Parquet (one time only)...
+Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+  File "/mmfs1/course/2026/fall/ds/677/ikoutis/ay389/Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT/src/data.py", line 39, in read_runs
+    csv_to_parquet(path, parquet_path)
+  File "/mmfs1/course/2026/fall/ds/677/ikoutis/ay389/Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT/src/data.py", line 24, in csv_to_parquet
+    for chunk in pd.read_csv(csv_path, chunksize=500_000):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/2026/fall/ds/677/ikoutis/ay389/envs/tep/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 872, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/2026/fall/ds/677/ikoutis/ay389/envs/tep/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/2026/fall/ds/677/ikoutis/ay389/envs/tep/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1643, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/2026/fall/ds/677/ikoutis/ay389/envs/tep/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1907, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/course/2026/fall/ds/677/ikoutis/ay389/envs/tep/lib/python3.11/site-packages/pandas/io/common.py", line 930, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/TEP_FaultFree_Training.csv'
+/course/2026/fall/ds/677/ikoutis/ay389/envs/tep/lib/python3.11/site-packages/momentfm/models/moment.py:174: UserWarning: Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.
+  warnings.warn("Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.")
+MOMENT ready

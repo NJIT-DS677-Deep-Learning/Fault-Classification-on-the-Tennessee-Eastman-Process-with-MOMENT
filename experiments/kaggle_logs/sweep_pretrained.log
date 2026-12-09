@@ -1,0 +1,232 @@
+[pretrained] Device: cuda, bf16: False
+[pretrained] Converting TEP_FaultFree_Training.csv to Parquet (one time only)...
+[pretrained] Converting TEP_Faulty_Training.csv to Parquet (one time only)...
+[pretrained] Converting TEP_FaultFree_Testing.csv to Parquet (one time only)...
+[pretrained] Converting TEP_Faulty_Testing.csv to Parquet (one time only)...
+[pretrained] Windows: train 1176, val 2940, test 30450
+[pretrained] /usr/local/lib/python3.13/dist-packages/momentfm/models/moment.py:174: UserWarning: Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.
+[pretrained]   warnings.warn("Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.")
+[pretrained]   Epoch 1, batch 74/74, loss 0.5439, 1.4 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 1: loss 1.4754, val macro F1 0.7786
+[pretrained]   Epoch 2, batch 74/74, loss 0.0981, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 2: loss 0.5868, val macro F1 0.8135
+[pretrained]   Epoch 3, batch 74/74, loss 0.2403, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 3: loss 0.4519, val macro F1 0.8108
+[pretrained]   Epoch 4, batch 74/74, loss 0.3717, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 4: loss 0.4440, val macro F1 0.8204
+[pretrained]   Epoch 5, batch 74/74, loss 0.2149, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 5: loss 0.3753, val macro F1 0.8063
+[pretrained]   Epoch 6, batch 74/74, loss 0.4366, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 6: loss 0.3554, val macro F1 0.8483
+[pretrained]   Epoch 7, batch 74/74, loss 0.2268, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 7: loss 0.3291, val macro F1 0.8275
+[pretrained]   Epoch 8, batch 74/74, loss 0.2912, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 8: loss 0.3248, val macro F1 0.8491
+[pretrained]   Epoch 9, batch 74/74, loss 0.3055, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 9: loss 0.3099, val macro F1 0.8215
+[pretrained]   Epoch 10, batch 74/74, loss 0.8270, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 10: loss 0.3105, val macro F1 0.8499
+[pretrained] 
+[pretrained] Test macro F1: 0.8299
+[pretrained] Detection ROC-AUC: 0.9346
+[pretrained] Saved to experiments/results/pretrained_nonorm_1pct_seed1.json
+[pretrained] Device: cuda, bf16: False
+[pretrained] Windows: train 1176, val 2940, test 30450
+[pretrained] /usr/local/lib/python3.13/dist-packages/momentfm/models/moment.py:174: UserWarning: Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.
+[pretrained]   warnings.warn("Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.")
+[pretrained]   Epoch 1, batch 74/74, loss 1.4130, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 1: loss 1.4596, val macro F1 0.7680
+[pretrained]   Epoch 2, batch 74/74, loss 0.5840, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 2: loss 0.5967, val macro F1 0.8001
+[pretrained]   Epoch 3, batch 74/74, loss 0.1534, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 3: loss 0.4801, val macro F1 0.8045
+[pretrained]   Epoch 4, batch 74/74, loss 0.2870, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 4: loss 0.4139, val macro F1 0.8039
+[pretrained]   Epoch 5, batch 74/74, loss 0.4366, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 5: loss 0.4138, val macro F1 0.8142
+[pretrained]   Epoch 6, batch 74/74, loss 0.2796, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 6: loss 0.3670, val macro F1 0.8178
+[pretrained]   Epoch 7, batch 74/74, loss 0.1232, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 7: loss 0.3601, val macro F1 0.8028
+[pretrained]   Epoch 8, batch 74/74, loss 0.0070, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 8: loss 0.3671, val macro F1 0.8457
+[pretrained]   Epoch 9, batch 74/74, loss 0.8905, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 9: loss 0.3247, val macro F1 0.8441
+[pretrained]   Epoch 10, batch 74/74, loss 0.0039, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 10: loss 0.3057, val macro F1 0.8472
+[pretrained] 
+[pretrained] Test macro F1: 0.8143
+[pretrained] Detection ROC-AUC: 0.9413
+[pretrained] Saved to experiments/results/pretrained_nonorm_1pct_seed2.json
+[pretrained] Device: cuda, bf16: False
+[pretrained] Windows: train 1176, val 2940, test 30450
+[pretrained] /usr/local/lib/python3.13/dist-packages/momentfm/models/moment.py:174: UserWarning: Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.
+[pretrained]   warnings.warn("Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.")
+[pretrained]   Epoch 1, batch 74/74, loss 0.4206, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 1: loss 1.5152, val macro F1 0.7520
+[pretrained]   Epoch 2, batch 74/74, loss 0.5674, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 2: loss 0.5930, val macro F1 0.7982
+[pretrained]   Epoch 3, batch 74/74, loss 0.5213, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 3: loss 0.4774, val macro F1 0.8093
+[pretrained]   Epoch 4, batch 74/74, loss 0.0898, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 4: loss 0.4039, val macro F1 0.8132
+[pretrained]   Epoch 5, batch 74/74, loss 0.4135, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 5: loss 0.3831, val macro F1 0.8182
+[pretrained]   Epoch 6, batch 74/74, loss 0.8729, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 6: loss 0.3751, val macro F1 0.8377
+[pretrained]   Epoch 7, batch 74/74, loss 0.2407, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 7: loss 0.3463, val macro F1 0.8405
+[pretrained]   Epoch 8, batch 74/74, loss 0.3855, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 8: loss 0.3352, val macro F1 0.8352
+[pretrained]   Epoch 9, batch 74/74, loss 0.2070, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 9: loss 0.3249, val macro F1 0.8331
+[pretrained]   Epoch 10, batch 74/74, loss 0.1399, 1.5 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 10: loss 0.3373, val macro F1 0.8537
+[pretrained] 
+[pretrained] Test macro F1: 0.8452
+[pretrained] Detection ROC-AUC: 0.9425
+[pretrained] Saved to experiments/results/pretrained_nonorm_1pct_seed3.json
+[pretrained] Device: cuda, bf16: False
+[pretrained] Windows: train 6468, val 2940, test 30450
+[pretrained] /usr/local/lib/python3.13/dist-packages/momentfm/models/moment.py:174: UserWarning: Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.
+[pretrained]   warnings.warn("Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.")
+[pretrained]   Epoch 1, batch 200/405, loss 0.6497, 4.0 min elapsed, about 4.1 min left in this epoch
+[pretrained]   Epoch 1, batch 400/405, loss 0.2160, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 1, batch 405/405, loss 0.3709, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 1: loss 0.6771, val macro F1 0.8183
+[pretrained]   Epoch 2, batch 200/405, loss 0.6521, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 2, batch 400/405, loss 0.2089, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 2, batch 405/405, loss 0.6194, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 2: loss 0.3934, val macro F1 0.8552
+[pretrained]   Epoch 3, batch 200/405, loss 0.7149, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 3, batch 400/405, loss 0.1860, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 3, batch 405/405, loss 0.5194, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 3: loss 0.3710, val macro F1 0.8591
+[pretrained]   Epoch 4, batch 200/405, loss 0.3157, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 4, batch 400/405, loss 0.0017, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 4, batch 405/405, loss 0.1971, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 4: loss 0.3171, val macro F1 0.8613
+[pretrained]   Epoch 5, batch 200/405, loss 0.1287, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 5, batch 400/405, loss 0.0896, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 5, batch 405/405, loss 0.9818, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 5: loss 0.2970, val macro F1 0.8697
+[pretrained]   Epoch 6, batch 200/405, loss 0.2354, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 6, batch 400/405, loss 0.2419, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 6, batch 405/405, loss 0.1817, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 6: loss 0.2894, val macro F1 0.8727
+[pretrained]   Epoch 7, batch 200/405, loss 0.5233, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 7, batch 400/405, loss 0.2231, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 7, batch 405/405, loss 0.2000, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 7: loss 0.2709, val macro F1 0.8753
+[pretrained]   Epoch 8, batch 200/405, loss 0.5869, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 8, batch 400/405, loss 0.1767, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 8, batch 405/405, loss 0.0007, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 8: loss 0.2710, val macro F1 0.8605
+[pretrained]   Epoch 9, batch 200/405, loss 0.3208, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 9, batch 400/405, loss 0.4037, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 9, batch 405/405, loss 0.2663, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 9: loss 0.2478, val macro F1 0.8738
+[pretrained]   Epoch 10, batch 200/405, loss 0.4336, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 10, batch 400/405, loss 0.1637, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 10, batch 405/405, loss 0.5870, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 10: loss 0.2384, val macro F1 0.8795
+[pretrained] 
+[pretrained] Test macro F1: 0.8518
+[pretrained] Detection ROC-AUC: 0.9526
+[pretrained] Saved to experiments/results/pretrained_nonorm_5pct_seed1.json
+[pretrained] Device: cuda, bf16: False
+[pretrained] Windows: train 6468, val 2940, test 30450
+[pretrained] /usr/local/lib/python3.13/dist-packages/momentfm/models/moment.py:174: UserWarning: Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.
+[pretrained]   warnings.warn("Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.")
+[pretrained]   Epoch 1, batch 200/405, loss 0.1885, 4.0 min elapsed, about 4.1 min left in this epoch
+[pretrained]   Epoch 1, batch 400/405, loss 0.1575, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 1, batch 405/405, loss 0.4035, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 1: loss 0.6719, val macro F1 0.8114
+[pretrained]   Epoch 2, batch 200/405, loss 0.5609, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 2, batch 400/405, loss 0.2776, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 2, batch 405/405, loss 0.0085, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 2: loss 0.3904, val macro F1 0.8533
+[pretrained]   Epoch 3, batch 200/405, loss 0.3359, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 3, batch 400/405, loss 0.6657, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 3, batch 405/405, loss 0.1640, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 3: loss 0.3547, val macro F1 0.8482
+[pretrained]   Epoch 4, batch 200/405, loss 0.0761, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 4, batch 400/405, loss 0.1801, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 4, batch 405/405, loss 0.0027, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 4: loss 0.3206, val macro F1 0.8744
+[pretrained]   Epoch 5, batch 200/405, loss 0.3306, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 5, batch 400/405, loss 0.5185, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 5, batch 405/405, loss 0.0001, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 5: loss 0.2945, val macro F1 0.8737
+[pretrained]   Epoch 6, batch 200/405, loss 0.2255, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 6, batch 400/405, loss 0.2897, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 6, batch 405/405, loss 0.3357, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 6: loss 0.2898, val macro F1 0.8601
+[pretrained]   Epoch 7, batch 200/405, loss 0.2787, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 7, batch 400/405, loss 0.1958, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 7, batch 405/405, loss 0.0005, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 7: loss 0.2754, val macro F1 0.8711
+[pretrained]   Epoch 8, batch 200/405, loss 0.1164, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 8, batch 400/405, loss 0.1099, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 8, batch 405/405, loss 0.3232, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 8: loss 0.2510, val macro F1 0.8746
+[pretrained]   Epoch 9, batch 200/405, loss 0.2554, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 9, batch 400/405, loss 0.0793, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 9, batch 405/405, loss 0.2361, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 9: loss 0.2527, val macro F1 0.8786
+[pretrained]   Epoch 10, batch 200/405, loss 0.1245, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 10, batch 400/405, loss 0.3751, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 10, batch 405/405, loss 0.2588, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 10: loss 0.2543, val macro F1 0.8773
+[pretrained] 
+[pretrained] Test macro F1: 0.8565
+[pretrained] Detection ROC-AUC: 0.9465
+[pretrained] Saved to experiments/results/pretrained_nonorm_5pct_seed2.json
+[pretrained] Device: cuda, bf16: False
+[pretrained] Windows: train 6468, val 2940, test 30450
+[pretrained] /usr/local/lib/python3.13/dist-packages/momentfm/models/moment.py:174: UserWarning: Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.
+[pretrained]   warnings.warn("Only reconstruction head is pre-trained. Classification and forecasting heads must be fine-tuned.")
+[pretrained]   Epoch 1, batch 200/405, loss 0.5783, 4.0 min elapsed, about 4.1 min left in this epoch
+[pretrained]   Epoch 1, batch 400/405, loss 0.2508, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 1, batch 405/405, loss 0.5887, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 1: loss 0.6928, val macro F1 0.8324
+[pretrained]   Epoch 2, batch 200/405, loss 0.8868, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 2, batch 400/405, loss 0.3047, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 2, batch 405/405, loss 0.6979, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 2: loss 0.3901, val macro F1 0.8550
+[pretrained]   Epoch 3, batch 200/405, loss 0.3822, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 3, batch 400/405, loss 0.2865, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 3, batch 405/405, loss 0.0019, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 3: loss 0.3531, val macro F1 0.8485
+[pretrained]   Epoch 4, batch 200/405, loss 0.2932, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 4, batch 400/405, loss 0.5278, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 4, batch 405/405, loss 0.0026, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 4: loss 0.3313, val macro F1 0.8711
+[pretrained]   Epoch 5, batch 200/405, loss 0.4258, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 5, batch 400/405, loss 0.1467, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 5, batch 405/405, loss 0.1232, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 5: loss 0.3027, val macro F1 0.8604
+[pretrained]   Epoch 6, batch 200/405, loss 0.2926, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 6, batch 400/405, loss 0.2916, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 6, batch 405/405, loss 0.3389, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 6: loss 0.2873, val macro F1 0.8699
+[pretrained]   Epoch 7, batch 200/405, loss 0.2673, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 7, batch 400/405, loss 0.0103, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 7, batch 405/405, loss 0.0005, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 7: loss 0.2873, val macro F1 0.8732
+[pretrained]   Epoch 8, batch 200/405, loss 0.2829, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 8, batch 400/405, loss 0.1470, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 8, batch 405/405, loss 0.0897, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 8: loss 0.2600, val macro F1 0.8698
+[pretrained]   Epoch 9, batch 200/405, loss 0.2786, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 9, batch 400/405, loss 0.3258, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 9, batch 405/405, loss 0.3372, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 9: loss 0.2503, val macro F1 0.8817
+[pretrained]   Epoch 10, batch 200/405, loss 0.3279, 4.1 min elapsed, about 4.2 min left in this epoch
+[pretrained]   Epoch 10, batch 400/405, loss 0.2872, 8.1 min elapsed, about 0.1 min left in this epoch
+[pretrained]   Epoch 10, batch 405/405, loss 0.3880, 8.2 min elapsed, about 0.0 min left in this epoch
+[pretrained] Epoch 10: loss 0.2478, val macro F1 0.8835
+[pretrained] 
+[pretrained] Test macro F1: 0.8628
+[pretrained] Detection ROC-AUC: 0.9518
+[pretrained] Saved to experiments/results/pretrained_nonorm_5pct_seed3.json

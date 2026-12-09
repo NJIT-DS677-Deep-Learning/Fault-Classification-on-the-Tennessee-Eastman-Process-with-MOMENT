@@ -1,0 +1,127 @@
+Job 5: model=pretrained data_pct=25 seed=3 lr=1e-4
+Device: cuda, bf16: True
+Windows: train 32928, val 2940, test 30450
+  Epoch 1, batch 200/2058, loss 0.5676, 1.9 min elapsed, about 17.4 min left in this epoch
+  Epoch 1, batch 400/2058, loss 0.4337, 3.7 min elapsed, about 15.2 min left in this epoch
+  Epoch 1, batch 600/2058, loss 0.4287, 5.4 min elapsed, about 13.2 min left in this epoch
+  Epoch 1, batch 800/2058, loss 0.4338, 7.2 min elapsed, about 11.4 min left in this epoch
+  Epoch 1, batch 1000/2058, loss 0.4723, 9.0 min elapsed, about 9.5 min left in this epoch
+  Epoch 1, batch 1200/2058, loss 0.4173, 10.8 min elapsed, about 7.7 min left in this epoch
+  Epoch 1, batch 1400/2058, loss 0.3068, 12.6 min elapsed, about 5.9 min left in this epoch
+  Epoch 1, batch 1600/2058, loss 0.2247, 14.4 min elapsed, about 4.1 min left in this epoch
+  Epoch 1, batch 1800/2058, loss 0.4688, 16.1 min elapsed, about 2.3 min left in this epoch
+  Epoch 1, batch 2000/2058, loss 0.5138, 17.9 min elapsed, about 0.5 min left in this epoch
+  Epoch 1, batch 2058/2058, loss 0.0883, 18.4 min elapsed, about 0.0 min left in this epoch
+Epoch 1: loss 0.4340, val macro F1 0.8772
+  Epoch 2, batch 200/2058, loss 0.1218, 1.8 min elapsed, about 16.6 min left in this epoch
+  Epoch 2, batch 400/2058, loss 0.3969, 3.6 min elapsed, about 14.8 min left in this epoch
+  Epoch 2, batch 600/2058, loss 0.5177, 5.3 min elapsed, about 13.0 min left in this epoch
+  Epoch 2, batch 800/2058, loss 0.5798, 7.1 min elapsed, about 11.2 min left in this epoch
+  Epoch 2, batch 1000/2058, loss 0.0013, 8.9 min elapsed, about 9.4 min left in this epoch
+  Epoch 2, batch 1200/2058, loss 0.9619, 10.7 min elapsed, about 7.7 min left in this epoch
+  Epoch 2, batch 1400/2058, loss 0.1287, 12.5 min elapsed, about 5.9 min left in this epoch
+  Epoch 2, batch 1600/2058, loss 0.4236, 14.3 min elapsed, about 4.1 min left in this epoch
+  Epoch 2, batch 1800/2058, loss 0.3657, 16.1 min elapsed, about 2.3 min left in this epoch
+  Epoch 2, batch 2000/2058, loss 0.2048, 17.8 min elapsed, about 0.5 min left in this epoch
+  Epoch 2, batch 2058/2058, loss 0.1527, 18.4 min elapsed, about 0.0 min left in this epoch
+Epoch 2: loss 0.3171, val macro F1 0.8639
+  Epoch 3, batch 200/2058, loss 0.1512, 1.8 min elapsed, about 16.6 min left in this epoch
+  Epoch 3, batch 400/2058, loss 0.1766, 3.6 min elapsed, about 14.8 min left in this epoch
+  Epoch 3, batch 600/2058, loss 0.3164, 5.3 min elapsed, about 13.0 min left in this epoch
+  Epoch 3, batch 800/2058, loss 0.2388, 7.1 min elapsed, about 11.2 min left in this epoch
+  Epoch 3, batch 1000/2058, loss 0.1846, 8.9 min elapsed, about 9.4 min left in this epoch
+  Epoch 3, batch 1200/2058, loss 0.4721, 10.7 min elapsed, about 7.7 min left in this epoch
+  Epoch 3, batch 1400/2058, loss 0.0466, 12.5 min elapsed, about 5.9 min left in this epoch
+  Epoch 3, batch 1600/2058, loss 0.4631, 14.3 min elapsed, about 4.1 min left in this epoch
+  Epoch 3, batch 1800/2058, loss 0.0671, 16.1 min elapsed, about 2.3 min left in this epoch
+  Epoch 3, batch 2000/2058, loss 0.0491, 17.8 min elapsed, about 0.5 min left in this epoch
+  Epoch 3, batch 2058/2058, loss 0.3443, 18.4 min elapsed, about 0.0 min left in this epoch
+Epoch 3: loss 0.2875, val macro F1 0.8769
+  Epoch 4, batch 200/2058, loss 0.0969, 1.8 min elapsed, about 16.6 min left in this epoch
+  Epoch 4, batch 400/2058, loss 0.2758, 3.6 min elapsed, about 14.8 min left in this epoch
+  Epoch 4, batch 600/2058, loss 0.4895, 5.3 min elapsed, about 13.0 min left in this epoch
+  Epoch 4, batch 800/2058, loss 0.0954, 7.1 min elapsed, about 11.2 min left in this epoch
+  Epoch 4, batch 1000/2058, loss 0.2766, 8.9 min elapsed, about 9.5 min left in this epoch
+  Epoch 4, batch 1200/2058, loss 0.1527, 10.7 min elapsed, about 7.7 min left in this epoch
+  Epoch 4, batch 1400/2058, loss 0.5633, 12.5 min elapsed, about 5.9 min left in this epoch
+  Epoch 4, batch 1600/2058, loss 0.0766, 14.4 min elapsed, about 4.1 min left in this epoch
+  Epoch 4, batch 1800/2058, loss 0.4174, 16.2 min elapsed, about 2.3 min left in this epoch
+  Epoch 4, batch 2000/2058, loss 0.1995, 18.0 min elapsed, about 0.5 min left in this epoch
+  Epoch 4, batch 2058/2058, loss 0.1949, 18.5 min elapsed, about 0.0 min left in this epoch
+Epoch 4: loss 0.2735, val macro F1 0.8903
+  Epoch 5, batch 200/2058, loss 0.3110, 1.8 min elapsed, about 16.7 min left in this epoch
+  Epoch 5, batch 400/2058, loss 0.0071, 3.6 min elapsed, about 14.9 min left in this epoch
+  Epoch 5, batch 600/2058, loss 0.4109, 5.4 min elapsed, about 13.2 min left in this epoch
+  Epoch 5, batch 800/2058, loss 0.3874, 7.2 min elapsed, about 11.4 min left in this epoch
+  Epoch 5, batch 1000/2058, loss 0.3602, 9.0 min elapsed, about 9.6 min left in this epoch
+  Epoch 5, batch 1200/2058, loss 0.1136, 10.9 min elapsed, about 7.8 min left in this epoch
+  Epoch 5, batch 1400/2058, loss 0.0865, 12.7 min elapsed, about 6.0 min left in this epoch
+  Epoch 5, batch 1600/2058, loss 0.2177, 14.5 min elapsed, about 4.1 min left in this epoch
+  Epoch 5, batch 1800/2058, loss 0.0000, 16.3 min elapsed, about 2.3 min left in this epoch
+  Epoch 5, batch 2000/2058, loss 0.1355, 18.1 min elapsed, about 0.5 min left in this epoch
+  Epoch 5, batch 2058/2058, loss 0.1100, 18.6 min elapsed, about 0.0 min left in this epoch
+Epoch 5: loss 0.2661, val macro F1 0.8927
+  Epoch 6, batch 200/2058, loss 0.2995, 1.8 min elapsed, about 16.9 min left in this epoch
+  Epoch 6, batch 400/2058, loss 0.0894, 3.6 min elapsed, about 15.1 min left in this epoch
+  Epoch 6, batch 600/2058, loss 0.1841, 5.5 min elapsed, about 13.2 min left in this epoch
+  Epoch 6, batch 800/2058, loss 0.1948, 7.3 min elapsed, about 11.4 min left in this epoch
+  Epoch 6, batch 1000/2058, loss 0.0002, 9.1 min elapsed, about 9.6 min left in this epoch
+  Epoch 6, batch 1200/2058, loss 0.3124, 10.9 min elapsed, about 7.8 min left in this epoch
+  Epoch 6, batch 1400/2058, loss 0.0478, 12.7 min elapsed, about 6.0 min left in this epoch
+  Epoch 6, batch 1600/2058, loss 0.5813, 14.5 min elapsed, about 4.2 min left in this epoch
+  Epoch 6, batch 1800/2058, loss 0.2185, 16.4 min elapsed, about 2.3 min left in this epoch
+  Epoch 6, batch 2000/2058, loss 0.3594, 18.2 min elapsed, about 0.5 min left in this epoch
+  Epoch 6, batch 2058/2058, loss 0.4455, 18.7 min elapsed, about 0.0 min left in this epoch
+Epoch 6: loss 0.2571, val macro F1 0.8912
+  Epoch 7, batch 200/2058, loss 0.0333, 1.8 min elapsed, about 16.9 min left in this epoch
+  Epoch 7, batch 400/2058, loss 0.3758, 3.6 min elapsed, about 15.1 min left in this epoch
+  Epoch 7, batch 600/2058, loss 0.3948, 5.5 min elapsed, about 13.3 min left in this epoch
+  Epoch 7, batch 800/2058, loss 0.1301, 7.3 min elapsed, about 11.5 min left in this epoch
+  Epoch 7, batch 1000/2058, loss 0.1224, 9.1 min elapsed, about 9.6 min left in this epoch
+  Epoch 7, batch 1200/2058, loss 0.3812, 10.9 min elapsed, about 7.8 min left in this epoch
+  Epoch 7, batch 1400/2058, loss 0.1056, 12.7 min elapsed, about 6.0 min left in this epoch
+  Epoch 7, batch 1600/2058, loss 0.1255, 14.6 min elapsed, about 4.2 min left in this epoch
+  Epoch 7, batch 1800/2058, loss 0.4381, 16.4 min elapsed, about 2.3 min left in this epoch
+  Epoch 7, batch 2000/2058, loss 0.0510, 18.2 min elapsed, about 0.5 min left in this epoch
+  Epoch 7, batch 2058/2058, loss 0.0710, 18.7 min elapsed, about 0.0 min left in this epoch
+Epoch 7: loss 0.2507, val macro F1 0.8958
+  Epoch 8, batch 200/2058, loss 0.1073, 1.8 min elapsed, about 17.0 min left in this epoch
+  Epoch 8, batch 400/2058, loss 0.1783, 3.6 min elapsed, about 15.1 min left in this epoch
+  Epoch 8, batch 600/2058, loss 0.2126, 5.5 min elapsed, about 13.3 min left in this epoch
+  Epoch 8, batch 800/2058, loss 0.0064, 7.3 min elapsed, about 11.5 min left in this epoch
+  Epoch 8, batch 1000/2058, loss 0.1539, 9.1 min elapsed, about 9.7 min left in this epoch
+  Epoch 8, batch 1200/2058, loss 0.0002, 10.9 min elapsed, about 7.8 min left in this epoch
+  Epoch 8, batch 1400/2058, loss 0.0654, 12.8 min elapsed, about 6.0 min left in this epoch
+  Epoch 8, batch 1600/2058, loss 0.2102, 14.6 min elapsed, about 4.2 min left in this epoch
+  Epoch 8, batch 1800/2058, loss 0.1484, 16.3 min elapsed, about 2.3 min left in this epoch
+  Epoch 8, batch 2000/2058, loss 0.3457, 18.0 min elapsed, about 0.5 min left in this epoch
+  Epoch 8, batch 2058/2058, loss 0.1513, 18.5 min elapsed, about 0.0 min left in this epoch
+Epoch 8: loss 0.2457, val macro F1 0.8908
+  Epoch 9, batch 200/2058, loss 0.2110, 1.7 min elapsed, about 16.0 min left in this epoch
+  Epoch 9, batch 400/2058, loss 0.1738, 3.5 min elapsed, about 14.3 min left in this epoch
+  Epoch 9, batch 600/2058, loss 0.1829, 5.2 min elapsed, about 12.6 min left in this epoch
+  Epoch 9, batch 800/2058, loss 0.3970, 6.9 min elapsed, about 10.9 min left in this epoch
+  Epoch 9, batch 1000/2058, loss 0.2656, 8.6 min elapsed, about 9.1 min left in this epoch
+  Epoch 9, batch 1200/2058, loss 0.6814, 10.4 min elapsed, about 7.4 min left in this epoch
+  Epoch 9, batch 1400/2058, loss 0.3664, 12.1 min elapsed, about 5.7 min left in this epoch
+  Epoch 9, batch 1600/2058, loss 0.3680, 13.8 min elapsed, about 4.0 min left in this epoch
+  Epoch 9, batch 1800/2058, loss 0.2165, 15.5 min elapsed, about 2.2 min left in this epoch
+  Epoch 9, batch 2000/2058, loss 0.3538, 17.3 min elapsed, about 0.5 min left in this epoch
+  Epoch 9, batch 2058/2058, loss 0.0503, 17.8 min elapsed, about 0.0 min left in this epoch
+Epoch 9: loss 0.2420, val macro F1 0.8951
+  Epoch 10, batch 200/2058, loss 0.2162, 1.7 min elapsed, about 16.0 min left in this epoch
+  Epoch 10, batch 400/2058, loss 0.3432, 3.4 min elapsed, about 14.3 min left in this epoch
+  Epoch 10, batch 600/2058, loss 0.3867, 5.2 min elapsed, about 12.6 min left in this epoch
+  Epoch 10, batch 800/2058, loss 0.5374, 6.9 min elapsed, about 10.9 min left in this epoch
+  Epoch 10, batch 1000/2058, loss 0.4119, 8.6 min elapsed, about 9.1 min left in this epoch
+  Epoch 10, batch 1200/2058, loss 0.2352, 10.4 min elapsed, about 7.4 min left in this epoch
+  Epoch 10, batch 1400/2058, loss 0.4211, 12.1 min elapsed, about 5.7 min left in this epoch
+  Epoch 10, batch 1600/2058, loss 0.1565, 13.8 min elapsed, about 4.0 min left in this epoch
+  Epoch 10, batch 1800/2058, loss 0.0001, 15.5 min elapsed, about 2.2 min left in this epoch
+  Epoch 10, batch 2000/2058, loss 0.1341, 17.3 min elapsed, about 0.5 min left in this epoch
+  Epoch 10, batch 2058/2058, loss 0.1993, 17.8 min elapsed, about 0.0 min left in this epoch
+Epoch 10: loss 0.2400, val macro F1 0.8984
+
+Test macro F1: 0.8811
+Detection ROC-AUC: 0.9535
+Saved to experiments/results/pretrained_nonorm_25pct_seed3.json

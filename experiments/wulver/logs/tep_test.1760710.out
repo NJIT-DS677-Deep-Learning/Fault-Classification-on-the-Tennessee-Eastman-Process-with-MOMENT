@@ -1,0 +1,56 @@
+Tue Dec  8 21:32:51 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.159.04             Driver Version: 580.159.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  |   00000000:3B:00.0 Off |                   On |
+| N/A   64C    P0            260W /  250W |   15027MiB /  40960MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-PCIE-40GB          On  |   00000000:D8:00.0 Off |                   On |
+| N/A   62C    P0            244W /  250W |    7613MiB /  40960MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| MIG devices:                                                                            |
++------------------+----------------------------------+-----------+-----------------------+
+| GPU  GI  CI  MIG |              Shared Memory-Usage |        Vol|        Shared         |
+|      ID  ID  Dev |                Shared BAR1-Usage | SM     Unc| CE ENC  DEC  OFA  JPG |
+|                  |                                  |        ECC|                       |
+|==================+==================================+===========+=======================|
+|  1    6   0   0  |              71MiB /  9984MiB    | 28      0 |  2   0    1    0    0 |
+|                  |               0MiB /  6105MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0    6    0            13545      C   python                                 3738MiB |
+|    0    3    0            13546      C   python                                 3738MiB |
+|    0    4    0            13549      C   python                                 3532MiB |
+|    0    5    0            13550      C   python                                 3738MiB |
++-----------------------------------------------------------------------------------------+
+Device: cuda, bf16: True
+Windows: train 1176, val 1176, test 2394
+  Epoch 1, batch 10/74, loss 2.5202, 0.1 min elapsed, about 0.9 min left in this epoch
+  Epoch 1, batch 20/74, loss 1.7408, 0.2 min elapsed, about 0.6 min left in this epoch
+  Epoch 1, batch 30/74, loss 0.9277, 0.3 min elapsed, about 0.4 min left in this epoch
+  Epoch 1, batch 40/74, loss 1.2962, 0.3 min elapsed, about 0.3 min left in this epoch
+  Epoch 1, batch 50/74, loss 0.9788, 0.4 min elapsed, about 0.2 min left in this epoch
+  Epoch 1, batch 60/74, loss 0.8947, 0.5 min elapsed, about 0.1 min left in this epoch
+  Epoch 1, batch 70/74, loss 1.0259, 0.5 min elapsed, about 0.0 min left in this epoch
+  Epoch 1, batch 74/74, loss 0.6114, 0.6 min elapsed, about 0.0 min left in this epoch
+Epoch 1: loss 1.4767, val macro F1 0.7690
+
+Test macro F1: 0.7548
+Detection ROC-AUC: 0.9097
+Saved to experiments/smoke_tests/pretrained_nonorm_1pct_seed1.json
+memory.used [MiB], memory.total [MiB]
+15027 MiB, 40960 MiB
+7613 MiB, 40960 MiB
