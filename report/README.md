@@ -5,7 +5,7 @@ Drafts and the final PDF source for the Milestone 3 report.
 | File | Contents |
 |---|---|
 | `Milestone3_Report.md` | Report source (Markdown) |
-| `Milestone3_Report.pdf` | Final report submitted on Canvas **[—————PLACEHOLDER FOR PDF—————]** |
+| `Milestone3_Report.pdf` | Final report submitted on Canvas |
 
 Sections:
 

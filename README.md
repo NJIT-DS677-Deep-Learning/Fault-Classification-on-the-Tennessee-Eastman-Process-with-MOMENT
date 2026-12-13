@@ -6,6 +6,7 @@
 **Course:** DS 677 Deep Learning, NJIT
 **Track:** Industry Application (individual project)
 **Report:** [`report/Milestone3_Report.md`](report/Milestone3_Report.md)
+**Presentation** https://drive.google.com/file/d/1OcGzEd1wuQ6FA_MNCls68PpOaTA3hsrt/view?usp=sharing 
 
 ## Overview
 

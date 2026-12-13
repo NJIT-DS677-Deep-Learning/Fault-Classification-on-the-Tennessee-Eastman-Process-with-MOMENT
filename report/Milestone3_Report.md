@@ -4,6 +4,7 @@
 **Course:** DS 677 Deep Learning, NJIT
 **Track:** Industry Application (individual project)
 **Repository:** https://github.com/NJIT-DS677-Deep-Learning/Fault-Classification-on-the-Tennessee-Eastman-Process-with-MOMENT
+**Presentation** https://drive.google.com/file/d/1OcGzEd1wuQ6FA_MNCls68PpOaTA3hsrt/view?usp=sharing
 
 > **Claim:** "I claim that pretrained MOMENT achieves a higher macro F1 score in classifying Tennessee Eastman Process faults than the same model trained from scratch when training data is limited, and I will test it against the from-scratch model on the extended TEP dataset (Rieth et al., 2017) using 1%, 5%, 10%, 25% and 100% of the training runs."
 
